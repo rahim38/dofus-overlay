@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Dofus Overlay</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <header id="bar">
+      <div class="title">
+        <strong>Guide</strong>
+        <span id="count"></span>
+      </div>
+      <div class="win">
+        <span id="ct" class="ct" hidden>souris traversante</span>
+        <button id="gear" title="Outils" aria-label="Outils" aria-expanded="false">&#9881;</button>
+        <button id="min" title="Réduire" aria-label="Réduire">&minus;</button>
+        <button id="close" title="Quitter" aria-label="Quitter">&times;</button>
+      </div>
+    </header>
+    <div class="progress"><div id="fill"></div></div>
+
+    <nav class="tabs" id="tabs">
+      <button data-v="guide" class="on">Guide</button>
+      <button data-v="list">Liste</button>
+      <button data-v="daily">Quotidien</button>
+    </nav>
+
+    <!-- Vue Guide : l'étape à faire est toujours affichée, sans rien déplier -->
+    <section id="vGuide" class="view">
+      <div id="gBody" class="gbody" aria-live="polite"></div>
+      <div class="actions">
+        <button id="gPrev" title="Étape précédente (Ctrl+Maj+PageHaut)">&larr; Retour</button>
+        <button id="gNext" class="primary" title="Étape faite, suivante (Ctrl+Maj+PageBas)">Fait &#10003;</button>
+      </div>
+    </section>
+
+    <!-- Vue Liste -->
+    <section id="vList" class="view" hidden>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Rechercher (quête, étape, zone…)" aria-label="Rechercher">
+        <select id="filter" aria-label="Filtrer">
+          <option value="all">Toutes</option>
+          <option value="todo">En cours</option>
+          <option value="done">Terminées</option>
+        </select>
+      </div>
+      <div id="list" class="scroll"></div>
+    </section>
+
+    <!-- Vue Quotidien -->
+    <section id="vDaily" class="view" hidden>
+      <div id="daily" class="scroll"></div>
+      <div class="actions"><button id="newDay">Nouveau jour (tout décocher)</button></div>
+    </section>
+
+    <section id="addForm" hidden>
+      <input id="aName" placeholder="Nom de la quête" aria-label="Nom de la quête">
+      <div class="row">
+        <input id="aZone" placeholder="Zone (ex. Astrub)" aria-label="Zone">
+        <input id="aLevel" type="number" min="1" max="200" placeholder="Niveau" aria-label="Niveau">
+      </div>
+      <textarea id="aSteps" rows="4" placeholder="Une étape par ligne" aria-label="Étapes"></textarea>
+      <div class="row">
+        <button id="aSave" class="primary">Ajouter la quête</button>
+        <button id="aCancel">Annuler</button>
+      </div>
+    </section>
+
+    <section id="tools" hidden>
+      <div class="row wrap">
+        <button id="add">+ Quête</button>
+        <button id="imp">Importer</button>
+        <button id="exp">Exporter</button>
+        <button id="clear" title="Supprimer toutes les quêtes">Vider</button>
+      </div>
+      <label class="slider">Opacité <input id="opacity" type="range" min="30" max="100" value="92"></label>
+      <label class="slider">Taille du texte <input id="fontsize" type="range" min="11" max="20" value="13"></label>
+      <p class="hint">Ctrl+Maj+PageBas / PageHaut : étape suivante / précédente · Ctrl+Maj+G : copier les coordonnées · Ctrl+Maj+O : souris traversante · Ctrl+Maj+H : masquer</p>
+    </section>
+
+    <p id="msg" role="status"></p>
+  </main>
+  <script src="core.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

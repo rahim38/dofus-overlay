@@ -1,0 +1,10 @@
+[
+  {
+    "id": "exemple-import-1",
+    "name": "Exemple d'import",
+    "zone": "Astrub",
+    "level": 20,
+    "notes": "Remplace ce fichier par tes vraies quêtes.",
+    "steps": ["Étape 1 : va en [4,-18]", "Étape 2", "Étape 3"]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "dofus-overlay",
+  "version": "1.1.0",
+  "description": "Overlay de guide pas à pas pour Dofus (fenêtre séparée, toujours au premier plan)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/core.test.js",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "local.dofus.overlay",
+    "productName": "Dofus Overlay",
+    "files": ["main.js", "preload.js", "index.html", "renderer.js", "core.js", "styles.css", "quests.json"]
+  }
+}
